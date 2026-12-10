@@ -108,6 +108,29 @@ instead of silently falling back to demo mode.
 
 ---
 
+## Deploy to Vercel
+
+[`vercel.json`](vercel.json) is already set up: Vite build, output in `dist`, and every route
+falls back to `index.html`, so links like `/login` and `/dashboard/hook-feed` work on refresh.
+
+1. On [vercel.com](https://vercel.com), click **Add New… → Project** and import this GitHub
+   repository. Leave the build settings as detected.
+2. Under **Environment Variables**, add one of these, then click **Deploy**:
+   - **Demo mode** (no Supabase yet): `VITE_BACKEND` = `local`. Each visitor's data stays in
+     their own browser.
+   - **Real accounts:** `VITE_SUPABASE_URL` and `VITE_SUPABASE_PUBLISHABLE_KEY`. Then add the
+     Vercel address (for example `https://olea.vercel.app/**`) to Supabase → Authentication →
+     URL Configuration → Redirect URLs, and set it as the Site URL.
+
+   A production build with neither shows a configuration message instead of the app, so
+   demo mode is never switched on by accident.
+3. Every push to `main` redeploys. Variables are read at build time, so after changing one,
+   redeploy (**Deployments → ⋯ → Redeploy**).
+
+Never add `SUPABASE_SERVICE_ROLE_KEY` to Vercel: it belongs only to the weekly job.
+
+---
+
 ## Scripts
 
 | Command | What it does |
