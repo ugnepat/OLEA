@@ -1,0 +1,1707 @@
+/*
+ * Onboarding module styles. Mobile-first; every selector is prefixed "ob-" and
+ * scoped under .ob-root so the module can drop into any website.
+ *
+ * Motion rules used throughout:
+ *  - only transform / opacity / colours animate (no layout properties)
+ *  - entrances use a strong ease-out, on-screen movement uses ease-in-out
+ *  - UI motion stays under 300ms; hover effects are gated to real pointers
+ *  - prefers-reduced-motion swaps movement for opacity (bottom of file)
+ */
+
+/* ── Base ─────────────────────────────────────────────────────────────────── */
+
+.ob-root {
+  font-family: var(--ob-font);
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--ob-text);
+  background: var(--ob-bg);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+.ob-root *,
+.ob-root *::before,
+.ob-root *::after {
+  box-sizing: border-box;
+}
+
+.ob-root :where(h1, h2, h3, p, ol, ul, li, fieldset, legend, figure) {
+  margin: 0;
+  padding: 0;
+}
+
+.ob-root :where(ol, ul) {
+  list-style: none;
+}
+
+.ob-root :where(fieldset) {
+  border: 0;
+  min-width: 0;
+}
+
+.ob-root :where(button, input, textarea) {
+  font: inherit;
+  color: inherit;
+  letter-spacing: inherit;
+}
+
+.ob-root :where(button) {
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+
+.ob-root :where(button, a, input, textarea, label) {
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+
+.ob-root :where(img) {
+  display: block;
+  max-width: 100%;
+}
+
+.ob-root :where(svg) {
+  flex: none;
+}
+
+.ob-root :focus-visible {
+  outline: 2px solid var(--ob-accent);
+  outline-offset: 2px;
+}
+
+.ob-sr {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ── Typography ───────────────────────────────────────────────────────────── */
+
+.ob-title {
+  font-size: 1.5rem;
+  line-height: 1.2;
+  font-weight: 650;
+  letter-spacing: -0.022em;
+  text-wrap: balance;
+}
+
+.ob-title:focus {
+  outline: none;
+}
+
+.ob-subtitle {
+  margin-top: 8px;
+  font-size: 0.9375rem;
+  color: var(--ob-text-muted);
+  text-wrap: pretty;
+}
+
+.ob-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  height: 26px;
+  padding: 0 10px;
+  border-radius: 999px;
+  font-size: 0.8125rem;
+  font-weight: 560;
+  color: var(--ob-accent-text);
+  background: var(--ob-accent-soft);
+}
+
+.ob-section-label {
+  margin-bottom: 10px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ob-text-muted);
+}
+
+@media (min-width: 640px) {
+  .ob-title {
+    font-size: 1.75rem;
+  }
+
+  .ob-subtitle {
+    font-size: 1rem;
+  }
+}
+
+/* ── Buttons & links ──────────────────────────────────────────────────────── */
+
+.ob-btn {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  height: 44px;
+  padding: 0 18px;
+  border-radius: var(--ob-radius-sm);
+  font-size: 0.9375rem;
+  font-weight: 560;
+  line-height: 1;
+  white-space: nowrap;
+  text-decoration: none;
+  user-select: none;
+  transition:
+    transform 160ms var(--ob-ease-out),
+    background-color 150ms ease,
+    box-shadow 150ms ease,
+    color 150ms ease;
+}
+
+/* Label and spinner share one grid cell, so the button never changes width while loading. */
+.ob-btn > * {
+  grid-area: 1 / 1;
+}
+
+.ob-btn__content {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transition:
+    opacity 200ms ease,
+    filter 200ms ease;
+}
+
+.ob-btn__content svg {
+  width: 18px;
+  height: 18px;
+}
+
+.ob-btn__spinner {
+  display: grid;
+  opacity: 0;
+  filter: blur(2px);
+  transition:
+    opacity 200ms ease,
+    filter 200ms ease;
+}
+
+/* Blur bridges the label → spinner crossfade so it reads as one change, not two. */
+.ob-btn[data-loading] .ob-btn__content {
+  opacity: 0;
+  filter: blur(2px);
+}
+
+.ob-btn[data-loading] .ob-btn__spinner {
+  opacity: 1;
+  filter: blur(0);
+}
+
+.ob-btn[data-loading] {
+  cursor: progress;
+}
+
+.ob-btn:active:not(:disabled, [data-loading]) {
+  transform: scale(0.97);
+}
+
+.ob-btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.ob-btn--sm {
+  height: 34px;
+  padding: 0 12px;
+  font-size: 0.875rem;
+}
+
+.ob-btn--sm .ob-btn__content {
+  gap: 6px;
+}
+
+.ob-btn--sm .ob-btn__content svg {
+  width: 16px;
+  height: 16px;
+}
+
+.ob-btn--lg {
+  height: 50px;
+  padding: 0 22px;
+  font-size: 1rem;
+}
+
+.ob-btn--block {
+  width: 100%;
+}
+
+.ob-btn--primary {
+  color: var(--ob-on-accent);
+  background: var(--ob-accent);
+  box-shadow:
+    var(--ob-shadow-sm),
+    inset 0 1px 0 rgb(255 255 255 / 0.14);
+}
+
+.ob-btn--secondary {
+  color: var(--ob-text);
+  background: var(--ob-surface);
+  box-shadow:
+    inset 0 0 0 1px var(--ob-border-strong),
+    var(--ob-shadow-sm);
+}
+
+.ob-btn--ghost {
+  color: var(--ob-text-muted);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .ob-btn--primary:hover:not(:disabled) {
+    background: var(--ob-accent-hover);
+  }
+
+  .ob-btn--secondary:hover:not(:disabled) {
+    background: var(--ob-surface-sunken);
+  }
+
+  .ob-btn--ghost:hover:not(:disabled) {
+    color: var(--ob-text);
+    background: var(--ob-surface-sunken);
+  }
+}
+
+.ob-link {
+  font-weight: 560;
+  color: var(--ob-accent-text);
+  text-decoration: underline;
+  text-decoration-color: color-mix(in oklab, currentColor 35%, transparent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  border-radius: 4px;
+  transition: text-decoration-color 150ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .ob-link:hover {
+    text-decoration-color: currentColor;
+  }
+}
+
+.ob-back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 20px;
+  font-size: 0.9375rem;
+  font-weight: 560;
+  color: var(--ob-text-muted);
+  text-decoration: none;
+  border-radius: 6px;
+}
+
+.ob-back-link svg {
+  width: 16px;
+  height: 16px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .ob-back-link:hover {
+    color: var(--ob-text);
+  }
+}
+
+/* ── Fields ───────────────────────────────────────────────────────────────── */
+
+.ob-field {
+  position: relative;
+  display: grid;
+  gap: 6px;
+  /* Keeps focused/scrolled-to fields clear of the sticky step footer. */
+  scroll-margin: 24px 0 120px;
+}
+
+.ob-field__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.ob-label {
+  font-size: 0.9375rem;
+  font-weight: 560;
+  line-height: 1.35;
+}
+
+.ob-tag {
+  margin-left: 8px;
+  font-size: 0.8125rem;
+  font-weight: 450;
+  color: var(--ob-text-muted);
+}
+
+.ob-field__action {
+  font-size: 0.875rem;
+  white-space: nowrap;
+}
+
+.ob-hint {
+  margin-top: -2px;
+  font-size: 0.875rem;
+  color: var(--ob-text-muted);
+}
+
+.ob-input {
+  display: block;
+  width: 100%;
+  min-height: 48px;
+  padding: 11px 14px;
+  font-size: 1rem; /* 16px+ stops iOS Safari zooming into the field */
+  line-height: 1.5;
+  color: var(--ob-text);
+  background: var(--ob-surface);
+  border: 1px solid var(--ob-border-input);
+  border-radius: var(--ob-radius-sm);
+  appearance: none;
+  transition:
+    border-color 150ms ease,
+    box-shadow 150ms ease;
+}
+
+.ob-input::placeholder {
+  color: var(--ob-text-subtle);
+  opacity: 1;
+}
+
+.ob-input:focus-visible {
+  outline: none;
+}
+
+.ob-input:focus {
+  border-color: var(--ob-accent);
+  box-shadow:
+    0 0 0 1px var(--ob-accent),
+    0 0 0 4px var(--ob-accent-ring);
+}
+
+.ob-input[aria-invalid='true'] {
+  border-color: var(--ob-danger);
+}
+
+.ob-input[aria-invalid='true']:focus {
+  box-shadow:
+    0 0 0 1px var(--ob-danger),
+    0 0 0 4px var(--ob-danger-ring);
+}
+
+textarea.ob-input {
+  min-height: 116px;
+  max-height: 320px;
+  resize: vertical;
+  field-sizing: content; /* grows with the text where supported */
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .ob-input:hover:not(:focus, [aria-invalid='true']) {
+    border-color: var(--ob-text-subtle);
+  }
+}
+
+.ob-input-wrap {
+  position: relative;
+}
+
+.ob-input-wrap .ob-input {
+  padding-right: 52px;
+}
+
+.ob-input-action {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 8px;
+  color: var(--ob-text-muted);
+  transition:
+    color 150ms ease,
+    background-color 150ms ease,
+    transform 160ms var(--ob-ease-out);
+}
+
+.ob-input-action svg {
+  width: 20px;
+  height: 20px;
+}
+
+.ob-input-action:active {
+  transform: scale(0.94);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .ob-input-action:hover {
+    color: var(--ob-text);
+    background: var(--ob-surface-sunken);
+  }
+}
+
+/* The error slot is always in the DOM (it's a live region) but takes no space when empty. */
+.ob-field > .ob-error-slot:empty {
+  margin-top: -6px;
+}
+
+.ob-counter {
+  margin-left: auto;
+  align-self: flex-end;
+  font-size: 0.8125rem;
+  color: var(--ob-text-muted);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  opacity: 0;
+  transition:
+    opacity 150ms ease,
+    color 150ms ease;
+}
+
+.ob-counter[data-visible] {
+  opacity: 1;
+}
+
+.ob-counter[data-state='near'] {
+  color: var(--ob-warning);
+}
+
+.ob-counter[data-state='over'] {
+  font-weight: 600;
+  color: var(--ob-danger);
+}
+
+.ob-error {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.4;
+  color: var(--ob-danger);
+  animation: ob-nudge-in 180ms var(--ob-ease-out);
+}
+
+.ob-error svg {
+  width: 16px;
+  height: 16px;
+  margin-top: 1px;
+}
+
+/* ── Password requirements ────────────────────────────────────────────────── */
+
+.ob-rules {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  font-size: 0.8125rem;
+  color: var(--ob-text-muted);
+}
+
+.ob-rules li {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: color 150ms ease;
+}
+
+.ob-rules__mark {
+  display: grid;
+  place-items: center;
+  width: 16px;
+  height: 16px;
+  border-radius: 999px;
+  border: 1.5px solid var(--ob-border-input);
+  color: var(--ob-on-accent);
+  transition:
+    background-color 150ms ease,
+    border-color 150ms ease;
+}
+
+.ob-rules__mark svg {
+  width: 10px;
+  height: 10px;
+  stroke-width: 3.5;
+  opacity: 0;
+  transform: scale(0.6);
+  transition:
+    opacity 150ms var(--ob-ease-out),
+    transform 200ms var(--ob-ease-out);
+}
+
+.ob-rules li[data-met] {
+  color: var(--ob-success);
+}
+
+.ob-rules li[data-met] .ob-rules__mark {
+  background: var(--ob-success);
+  border-color: var(--ob-success);
+}
+
+.ob-rules li[data-met] .ob-rules__mark svg {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.ob-rules li[data-error] {
+  color: var(--ob-danger);
+}
+
+.ob-rules li[data-error] .ob-rules__mark {
+  border-color: var(--ob-danger);
+}
+
+/* ── Segmented toggle (Sign up / Log in) ──────────────────────────────────── */
+/*
+ * The active look is a duplicate row of labels clipped to the selected half.
+ * Animating clip-path moves the pill and swaps the text colour in perfect sync,
+ * which separate colour transitions can't do.
+ */
+
+.ob-seg {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  padding: 4px;
+  border-radius: 12px;
+  background: var(--ob-surface-sunken);
+  box-shadow: inset 0 0 0 1px var(--ob-border);
+}
+
+.ob-seg__btn {
+  height: 40px;
+  border-radius: 8px;
+  font-size: 0.9375rem;
+  font-weight: 560;
+  color: var(--ob-text-muted);
+  transition: color 150ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .ob-seg__btn[aria-pressed='false']:hover {
+    color: var(--ob-text);
+  }
+}
+
+.ob-seg__indicator {
+  position: absolute;
+  inset: 4px;
+  pointer-events: none;
+  filter: drop-shadow(0 1px 1px rgb(24 24 18 / 0.06)) drop-shadow(0 2px 6px rgb(24 24 18 / 0.06));
+}
+
+.ob-seg__active {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  height: 100%;
+  background: var(--ob-surface);
+  clip-path: inset(0 50% 0 0 round 8px);
+  transition: clip-path 260ms var(--ob-ease-in-out);
+}
+
+.ob-seg[data-index='1'] .ob-seg__active {
+  clip-path: inset(0 0 0 50% round 8px);
+}
+
+.ob-seg__active span {
+  display: grid;
+  place-items: center;
+  font-size: 0.9375rem;
+  font-weight: 560;
+  color: var(--ob-text);
+}
+
+/* ── Alerts ───────────────────────────────────────────────────────────────── */
+
+.ob-alert {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: var(--ob-radius-sm);
+  font-size: 0.9rem;
+  line-height: 1.45;
+  color: var(--ob-danger);
+  background: var(--ob-danger-soft);
+  border: 1px solid var(--ob-danger-border);
+  animation: ob-nudge-in 180ms var(--ob-ease-out);
+}
+
+.ob-alert > svg {
+  width: 18px;
+  height: 18px;
+  margin-top: 1px;
+}
+
+.ob-alert__body {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+
+.ob-alert__action {
+  justify-self: start;
+  font-weight: 600;
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  border-radius: 4px;
+}
+
+.ob-alert--info {
+  color: var(--ob-text);
+  background: var(--ob-accent-softer);
+  border-color: color-mix(in oklab, var(--ob-accent) 25%, var(--ob-tint-base));
+}
+
+/* ── Brand, demo badge, header ────────────────────────────────────────────── */
+
+.ob-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  white-space: nowrap;
+  font-weight: 650;
+  letter-spacing: -0.01em;
+  color: var(--ob-text);
+  text-decoration: none;
+}
+
+.ob-brand__mark {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 9px;
+  color: var(--ob-on-accent);
+  background: var(--ob-accent);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.18);
+}
+
+.ob-brand__mark svg {
+  width: 17px;
+  height: 17px;
+}
+
+.ob-demo {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 26px;
+  padding: 0 10px;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--ob-warning);
+  background: var(--ob-warning-soft);
+  white-space: nowrap;
+}
+
+.ob-demo svg {
+  width: 13px;
+  height: 13px;
+}
+
+.ob-header__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  max-width: 1080px;
+  height: 64px;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+
+.ob-header__end {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Small phones: the dev-only demo badge shrinks to its icon so the brand stays on one line. */
+@media (max-width: 419px) {
+  .ob-header .ob-demo {
+    padding: 0 7px;
+  }
+
+  .ob-header .ob-demo__label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}
+
+/* ── App layout ───────────────────────────────────────────────────────────── */
+
+.ob-app {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+}
+
+.ob-main {
+  flex: 1;
+  width: 100%;
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 12px 16px 0;
+}
+
+.ob-main[data-wide] {
+  max-width: 1040px;
+}
+
+@media (min-width: 640px) {
+  .ob-header__inner {
+    padding: 0 24px;
+  }
+
+  .ob-main {
+    padding: 24px 24px 0;
+  }
+}
+
+/* ── Step indicator ───────────────────────────────────────────────────────── */
+
+.ob-progress {
+  margin-bottom: 28px;
+}
+
+.ob-progress__label {
+  display: flex;
+  gap: 6px;
+  margin-bottom: 10px;
+  font-size: 0.875rem;
+  color: var(--ob-text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.ob-progress__label strong {
+  font-weight: 600;
+  color: var(--ob-text);
+}
+
+.ob-progress__track {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+}
+
+.ob-progress__seg {
+  height: 4px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--ob-border);
+}
+
+.ob-progress__fill {
+  display: block;
+  height: 100%;
+  background: var(--ob-accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 280ms var(--ob-ease-in-out);
+}
+
+.ob-progress__seg[data-state='complete'] .ob-progress__fill,
+.ob-progress__seg[data-state='current'] .ob-progress__fill {
+  transform: scaleX(1);
+}
+
+/* ── Step ─────────────────────────────────────────────────────────────────── */
+
+.ob-step__header {
+  margin-bottom: 24px;
+}
+
+.ob-step__fields {
+  display: grid;
+  gap: 24px;
+}
+
+.ob-step__grid {
+  display: grid;
+  gap: 32px;
+}
+
+/* Direction-aware entrance: forward slides in from the right, back from the left. */
+.ob-step__body[data-direction='forward'] {
+  animation: ob-from-right 280ms var(--ob-ease-out);
+}
+
+.ob-step__body[data-direction='back'] {
+  animation: ob-from-left 280ms var(--ob-ease-out);
+}
+
+.ob-step__body[data-direction='none'] {
+  animation: ob-fade 200ms ease;
+}
+
+@media (min-width: 960px) {
+  .ob-step__grid {
+    grid-template-columns: minmax(0, 1fr) 360px;
+    gap: 48px;
+    align-items: start;
+  }
+
+  .ob-step__aside {
+    position: sticky;
+    top: 24px;
+  }
+}
+
+.ob-footer {
+  position: sticky;
+  bottom: 0;
+  z-index: 2;
+  margin-top: 32px;
+  padding: 20px 0 calc(16px + env(safe-area-inset-bottom));
+  background: linear-gradient(to bottom, transparent, var(--ob-bg) 20px);
+}
+
+.ob-footer__error {
+  margin-bottom: 12px;
+}
+
+.ob-footer__row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.ob-footer__end {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-left: auto;
+}
+
+.ob-footer .ob-btn--primary {
+  min-width: 112px;
+}
+
+@media (max-width: 639px) {
+  .ob-footer .ob-btn {
+    height: 48px;
+  }
+
+  .ob-footer .ob-btn--ghost {
+    padding: 0 12px;
+  }
+}
+
+/* ── Industry cards ───────────────────────────────────────────────────────── */
+
+.ob-industries {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+@media (min-width: 640px) {
+  .ob-industries {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+  }
+}
+
+.ob-card {
+  position: relative;
+  scroll-margin: 24px 0 120px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+  min-height: 108px;
+  padding: 14px;
+  border-radius: var(--ob-radius);
+  background: var(--ob-surface);
+  border: 1px solid var(--ob-border);
+  box-shadow: var(--ob-shadow-sm);
+  cursor: pointer;
+  user-select: none;
+  transition:
+    transform 160ms var(--ob-ease-out),
+    border-color 150ms ease,
+    background-color 150ms ease,
+    box-shadow 150ms ease;
+}
+
+.ob-card:active {
+  transform: scale(0.98);
+}
+
+.ob-card:has(:focus-visible) {
+  outline: 2px solid var(--ob-accent);
+  outline-offset: 2px;
+}
+
+.ob-card__icon {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  color: var(--ob-text);
+  background: var(--ob-surface-sunken);
+  transition:
+    background-color 150ms ease,
+    color 150ms ease;
+}
+
+.ob-card__icon svg {
+  width: 20px;
+  height: 20px;
+}
+
+.ob-card__label {
+  padding-right: 4px;
+  font-size: 0.9375rem;
+  font-weight: 560;
+  line-height: 1.3;
+}
+
+/* Square check, not a circle: this is multi-select. */
+.ob-card__check {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 6px;
+  border: 1.5px solid var(--ob-border-input);
+  color: var(--ob-on-accent);
+  background: var(--ob-surface);
+  transition:
+    background-color 150ms ease,
+    border-color 150ms ease;
+}
+
+.ob-card__check svg {
+  width: 13px;
+  height: 13px;
+  stroke-width: 3.5;
+  opacity: 0;
+  transform: scale(0.6);
+  transition:
+    opacity 150ms var(--ob-ease-out),
+    transform 200ms var(--ob-ease-out);
+}
+
+.ob-card[data-checked] {
+  border-color: var(--ob-accent);
+  background: var(--ob-accent-softer);
+  box-shadow: 0 0 0 1px var(--ob-accent);
+}
+
+.ob-card[data-checked] .ob-card__icon {
+  color: var(--ob-on-accent);
+  background: var(--ob-accent);
+}
+
+.ob-card[data-checked] .ob-card__check {
+  border-color: var(--ob-accent);
+  background: var(--ob-accent);
+}
+
+.ob-card[data-checked] .ob-card__check svg {
+  opacity: 1;
+  transform: scale(1);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .ob-card:not([data-checked]):hover {
+    border-color: var(--ob-border-strong);
+    box-shadow: var(--ob-shadow);
+  }
+}
+
+.ob-industries-error:not(:empty) {
+  margin-top: 10px;
+}
+
+.ob-reveal {
+  scroll-margin: 24px 0 120px;
+  animation: ob-nudge-in 220ms var(--ob-ease-out);
+}
+
+/* ── Image upload ─────────────────────────────────────────────────────────── */
+
+.ob-drop {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 136px;
+  padding: 20px;
+  text-align: center;
+  font-size: 0.9375rem;
+  color: var(--ob-text-muted);
+  background: var(--ob-surface);
+  border: 1.5px dashed var(--ob-border-input);
+  border-radius: var(--ob-radius);
+  cursor: pointer;
+  transition:
+    border-color 150ms ease,
+    background-color 150ms ease;
+}
+
+.ob-drop__icon {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 999px;
+  color: var(--ob-accent-text);
+  background: var(--ob-accent-soft);
+  transition: transform 200ms var(--ob-ease-out);
+}
+
+.ob-drop__icon svg {
+  width: 20px;
+  height: 20px;
+}
+
+.ob-drop__browse {
+  font-weight: 600;
+  color: var(--ob-accent-text);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.ob-upload[data-variant='avatar'] .ob-drop {
+  flex-direction: row;
+  justify-content: flex-start;
+  min-height: 76px;
+  padding: 14px 16px;
+  text-align: left;
+}
+
+.ob-upload:has(.ob-upload__input:focus-visible) :is(.ob-drop, .ob-upload__preview) {
+  outline: 2px solid var(--ob-accent);
+  outline-offset: 2px;
+}
+
+.ob-upload[data-dragging] :is(.ob-drop, .ob-upload__preview) {
+  border-color: var(--ob-accent);
+  background: var(--ob-accent-softer);
+}
+
+.ob-upload[data-dragging] .ob-drop__icon {
+  transform: translateY(-2px) scale(1.04);
+}
+
+.ob-upload[data-invalid] .ob-drop {
+  border-color: var(--ob-danger);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .ob-drop:hover {
+    border-color: var(--ob-accent);
+    background: var(--ob-accent-softer);
+  }
+}
+
+.ob-upload__preview {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px;
+  border: 1px solid var(--ob-border);
+  border-radius: var(--ob-radius);
+  background: var(--ob-surface);
+  transition:
+    border-color 150ms ease,
+    background-color 150ms ease;
+}
+
+.ob-upload__thumb {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 72px;
+  height: 72px;
+  overflow: hidden;
+  border-radius: 10px;
+  border: 1px solid var(--ob-border);
+  /* Checkerboard shows transparent logos honestly. */
+  background: repeating-conic-gradient(#1a2438 0 25%, #121b2d 0 50%) 50% / 12px 12px;
+}
+
+.ob-upload[data-variant='avatar'] .ob-upload__thumb {
+  border-radius: 16px;
+}
+
+.ob-upload__thumb img {
+  width: 100%;
+  height: 100%;
+  padding: 6px;
+  object-fit: contain;
+  opacity: 0;
+  transition: opacity 200ms ease;
+}
+
+.ob-upload__thumb img[data-loaded] {
+  opacity: 1;
+}
+
+.ob-upload__meta {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+  flex: 1;
+}
+
+.ob-upload__name {
+  overflow: hidden;
+  font-size: 0.9375rem;
+  font-weight: 560;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.ob-upload__size {
+  font-size: 0.8125rem;
+  color: var(--ob-text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.ob-upload__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-top: 6px;
+  margin-left: -4px;
+}
+
+.ob-upload__actions .ob-btn--secondary {
+  margin-left: 4px;
+}
+
+.ob-upload__extra {
+  margin-top: 2px;
+}
+
+/* ── Profile preview card ─────────────────────────────────────────────────── */
+
+.ob-preview {
+  overflow: hidden;
+  border-radius: var(--ob-radius-lg);
+  border: 1px solid var(--ob-border);
+  background: var(--ob-surface);
+  box-shadow: var(--ob-shadow);
+}
+
+.ob-preview__cover {
+  height: 72px;
+  background:
+    radial-gradient(120% 140% at 100% 0%, color-mix(in oklab, var(--ob-accent) 30%, var(--ob-tint-base)) 0%, transparent 60%),
+    linear-gradient(135deg, var(--ob-accent-soft), color-mix(in oklab, var(--ob-accent) 18%, var(--ob-tint-base)));
+}
+
+.ob-preview__body {
+  padding: 0 20px 20px;
+}
+
+.ob-avatar {
+  display: grid;
+  place-items: center;
+  width: 68px;
+  height: 68px;
+  margin-top: -34px;
+  overflow: hidden;
+  border-radius: 18px;
+  border: 3px solid var(--ob-surface);
+  font-size: 1.25rem;
+  font-weight: 650;
+  letter-spacing: 0.02em;
+  color: var(--ob-on-accent);
+  background: var(--ob-accent);
+  box-shadow: var(--ob-shadow-sm);
+}
+
+.ob-avatar svg {
+  width: 26px;
+  height: 26px;
+}
+
+.ob-avatar img {
+  width: 100%;
+  height: 100%;
+  padding: 4px;
+  object-fit: contain;
+  background: #ffffff;
+}
+
+.ob-preview__name {
+  margin-top: 12px;
+  font-size: 1.1875rem;
+  font-weight: 650;
+  line-height: 1.25;
+  letter-spacing: -0.015em;
+  overflow-wrap: anywhere;
+}
+
+.ob-preview [data-placeholder] {
+  color: var(--ob-text-subtle);
+}
+
+.ob-preview__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.ob-preview__tags li {
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 560;
+  color: var(--ob-accent-text);
+  background: var(--ob-accent-soft);
+  overflow-wrap: anywhere;
+}
+
+.ob-preview__desc {
+  margin-top: 14px;
+  font-size: 0.9375rem;
+  line-height: 1.55;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+
+.ob-preview__problem {
+  margin-top: 16px;
+  padding: 12px 14px;
+  border-radius: var(--ob-radius-sm);
+  background: var(--ob-surface-sunken);
+}
+
+.ob-preview__problem h3 {
+  margin-bottom: 4px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--ob-text-muted);
+}
+
+.ob-preview__problem p {
+  font-size: 0.9375rem;
+  line-height: 1.5;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+}
+
+.ob-preview__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+  margin-top: 16px;
+  font-size: 0.875rem;
+  color: var(--ob-text-muted);
+}
+
+.ob-preview__links li {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.ob-preview__links svg {
+  width: 15px;
+  height: 15px;
+}
+
+/* ── Auth layout ──────────────────────────────────────────────────────────── */
+
+.ob-auth {
+  display: grid;
+  min-height: 100dvh;
+}
+
+.ob-auth__aside {
+  display: none;
+}
+
+.ob-auth__main {
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 24px 16px 48px;
+}
+
+.ob-auth__panel {
+  width: 100%;
+  max-width: 400px;
+}
+
+.ob-auth__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 32px;
+}
+
+.ob-auth__heading {
+  margin: 28px 0 24px;
+  animation: ob-fade 180ms ease;
+}
+
+.ob-auth__heading--flush {
+  margin-top: 0;
+}
+
+.ob-auth__form {
+  display: grid;
+  gap: 20px;
+}
+
+.ob-auth__form .ob-btn--block {
+  margin-top: 4px;
+}
+
+.ob-auth__state {
+  display: grid;
+  gap: 16px;
+  justify-items: start;
+  animation: ob-nudge-in 220ms var(--ob-ease-out);
+}
+
+.ob-auth__state-icon {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  color: var(--ob-accent-text);
+  background: var(--ob-accent-soft);
+}
+
+.ob-auth__state-icon svg {
+  width: 24px;
+  height: 24px;
+}
+
+.ob-auth__state .ob-subtitle {
+  margin-top: -8px;
+}
+
+/* Top-aligned, not centred: switching Sign up / Log in changes the form's height,
+   and centring would shift the toggle under the pointer that just clicked it. */
+@media (min-width: 640px) {
+  .ob-auth__main {
+    padding: clamp(48px, 14vh, 152px) 24px 48px;
+  }
+}
+
+@media (min-width: 960px) {
+  .ob-auth {
+    grid-template-columns: minmax(400px, 5fr) 7fr;
+  }
+
+  .ob-auth__aside {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 48px;
+    padding: 40px 48px;
+    overflow: hidden;
+    background:
+      radial-gradient(90% 60% at 0% 100%, color-mix(in oklab, var(--ob-accent) 14%, transparent), transparent 70%),
+      color-mix(in oklab, var(--ob-accent) 6%, var(--ob-bg));
+    border-right: 1px solid var(--ob-border);
+  }
+
+  .ob-auth__top .ob-brand {
+    display: none;
+  }
+
+  .ob-auth__top {
+    justify-content: flex-end;
+    min-height: 26px;
+  }
+}
+
+.ob-aside__title {
+  max-width: 22ch;
+  font-size: 2rem;
+  line-height: 1.15;
+  font-weight: 650;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+
+.ob-aside__body {
+  max-width: 40ch;
+  margin-top: 14px;
+  color: var(--ob-text-muted);
+  text-wrap: pretty;
+}
+
+.ob-aside__steps {
+  display: grid;
+  gap: 10px;
+  margin-top: 32px;
+  counter-reset: ob-step;
+}
+
+.ob-aside__steps li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  max-width: 340px;
+  padding: 12px 14px;
+  border-radius: var(--ob-radius);
+  font-weight: 560;
+  background: var(--ob-surface);
+  box-shadow:
+    inset 0 0 0 1px var(--ob-border),
+    var(--ob-shadow-sm);
+  counter-increment: ob-step;
+}
+
+.ob-aside__steps li::before {
+  content: counter(ob-step);
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 26px;
+  height: 26px;
+  border-radius: 8px;
+  font-size: 0.8125rem;
+  font-weight: 650;
+  color: var(--ob-on-accent);
+  background: var(--ob-accent);
+}
+
+.ob-aside__foot {
+  font-size: 0.875rem;
+  color: var(--ob-text-muted);
+}
+
+/* ── Done & dashboard ─────────────────────────────────────────────────────── */
+
+.ob-done {
+  display: grid;
+  justify-items: center;
+  gap: 28px;
+  max-width: 460px;
+  margin: 0 auto;
+  padding: 24px 0 48px;
+  text-align: center;
+}
+
+.ob-done__badge {
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  border-radius: 999px;
+  color: var(--ob-on-accent);
+  background: var(--ob-accent);
+  box-shadow:
+    0 0 0 8px var(--ob-accent-soft),
+    var(--ob-shadow);
+  animation: ob-pop 360ms var(--ob-ease-out) both;
+}
+
+.ob-done__badge path {
+  stroke-dasharray: 22;
+  stroke-dashoffset: 22;
+  animation: ob-draw 380ms var(--ob-ease-out) 160ms forwards;
+}
+
+.ob-done__text {
+  animation: ob-rise 360ms var(--ob-ease-out) 80ms both;
+}
+
+.ob-done .ob-preview {
+  width: 100%;
+  text-align: left;
+  animation: ob-rise 400ms var(--ob-ease-out) 150ms both;
+}
+
+.ob-done__cta {
+  width: 100%;
+  animation: ob-fade 300ms ease 260ms both;
+}
+
+.ob-dashboard {
+  display: grid;
+  gap: 32px;
+  padding-top: 24px;
+  padding-bottom: 48px;
+}
+
+.ob-dashboard__intro {
+  display: grid;
+  justify-items: start;
+  gap: 12px;
+}
+
+.ob-dashboard__intro .ob-subtitle {
+  margin-top: 0;
+  max-width: 52ch;
+}
+
+.ob-dashboard__profile {
+  max-width: 460px;
+}
+
+.ob-dashboard__edit {
+  display: inline-block;
+  margin-top: 14px;
+  font-size: 0.9375rem;
+}
+
+/* ── Loading & errors ─────────────────────────────────────────────────────── */
+
+.ob-loader {
+  display: grid;
+  place-items: center;
+  min-height: 60vh;
+  color: var(--ob-text-muted);
+}
+
+.ob-loader__spinner {
+  animation: ob-fade 200ms ease;
+}
+
+.ob-spinner {
+  width: 18px;
+  height: 18px;
+  animation: ob-spin 650ms linear infinite;
+}
+
+.ob-loader .ob-spinner {
+  width: 24px;
+  height: 24px;
+}
+
+.ob-load-error {
+  display: grid;
+  justify-items: center;
+  gap: 16px;
+  max-width: 360px;
+  margin: 15vh auto 0;
+  padding: 0 16px;
+  text-align: center;
+}
+
+.ob-load-error .ob-subtitle {
+  margin-top: -8px;
+}
+
+/* ── Keyframes ────────────────────────────────────────────────────────────── */
+
+@keyframes ob-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes ob-nudge-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+}
+
+@keyframes ob-rise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+@keyframes ob-from-right {
+  from {
+    opacity: 0;
+    transform: translateX(16px);
+  }
+}
+
+@keyframes ob-from-left {
+  from {
+    opacity: 0;
+    transform: translateX(-16px);
+  }
+}
+
+@keyframes ob-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+}
+
+@keyframes ob-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes ob-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ── Reduced motion: keep fades that aid comprehension, drop movement ─────── */
+
+@media (prefers-reduced-motion: reduce) {
+  .ob-step__body[data-direction],
+  .ob-error,
+  .ob-alert,
+  .ob-reveal,
+  .ob-auth__state,
+  .ob-done__badge,
+  .ob-done__text,
+  .ob-done .ob-preview {
+    animation-name: ob-fade;
+  }
+
+  .ob-done__badge path {
+    animation: none;
+    stroke-dashoffset: 0;
+  }
+
+  .ob-btn:active:not(:disabled, [data-loading]),
+  .ob-card:active,
+  .ob-input-action:active,
+  .ob-upload[data-dragging] .ob-drop__icon {
+    transform: none;
+  }
+
+  .ob-seg__active,
+  .ob-progress__fill,
+  .ob-card__check svg,
+  .ob-rules__mark svg {
+    transition-property: opacity, background-color, color;
+  }
+}

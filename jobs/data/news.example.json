@@ -1,0 +1,51 @@
+{
+  "_note": "Template for NEWS_SOURCE=manual. Replace each source_url with the link to the original public article, and write the title and summary yourself (one sentence, max 280 characters). Never paste article text: fields like text, body, content or excerpt are rejected.",
+  "week_summary": "Short, honest video kept winning attention this week, and seasonal ad prices started to climb. Plan holiday content early and lean on behind-the-scenes clips while reach is cheap.",
+  "items": [
+    {
+      "title": "Brands plan smaller seasonal campaigns to spread costs",
+      "summary": "Instead of one big holiday push, brands are running short campaigns over several weeks to test messages and save budget.",
+      "source_url": "https://example.com/replace-with-original-article-1",
+      "published_at": "2026-11-30T13:00:00Z",
+      "topic": "brand_strategy",
+      "industry_tags": [],
+      "keywords": ["seasonal", "campaign", "holiday", "budget"]
+    },
+    {
+      "title": "Creator gift guides help small shops reach new buyers",
+      "summary": "Joint gift guides with local creators give small brands an affordable way to appear in front of new audiences.",
+      "source_url": "https://example.com/replace-with-original-article-2",
+      "published_at": "2026-12-01T13:00:00Z",
+      "topic": "social_influencers",
+      "industry_tags": ["retail", "food_beverage", "beauty"],
+      "keywords": ["gift", "creator", "holiday", "local"]
+    },
+    {
+      "title": "Retail media networks lower minimum spends",
+      "summary": "Retailers selling ad space on their own sites are opening self-serve tools that suit smaller advertisers.",
+      "source_url": "https://example.com/replace-with-original-article-3",
+      "published_at": "2026-12-02T13:00:00Z",
+      "topic": "ad_tech",
+      "industry_tags": ["retail", "food_beverage"],
+      "keywords": ["retail", "ads", "ecommerce"]
+    },
+    {
+      "title": "Small teams track fewer numbers and decide faster",
+      "summary": "Marketing teams that follow a handful of weekly metrics report quicker decisions than those buried in dashboards.",
+      "source_url": "https://example.com/replace-with-original-article-4",
+      "published_at": "2026-12-03T13:00:00Z",
+      "topic": "data_tech",
+      "industry_tags": ["tech_software", "services"],
+      "keywords": ["analytics", "metrics", "reporting"]
+    },
+    {
+      "title": "Shoppers keep buying small treats despite tight budgets",
+      "summary": "Affordable luxuries such as coffee, snacks and cosmetics are holding up while bigger purchases are put off.",
+      "source_url": "https://example.com/replace-with-original-article-5",
+      "published_at": "2026-12-04T13:00:00Z",
+      "topic": "world_trends",
+      "industry_tags": [],
+      "keywords": ["consumer", "spending", "treat", "coffee"]
+    }
+  ]
+}

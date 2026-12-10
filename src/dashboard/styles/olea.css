@@ -1,0 +1,73 @@
+/*
+ * OLEA look for the dashboard, layered on dashboard.css (loaded after it).
+ * The page light comes from .ob-root::before (onboarding/styles/olea.css), so
+ * the shell stays transparent and the bars are frosted glass.
+ */
+
+.db-app {
+  background: transparent;
+}
+
+.db-header {
+  background: rgb(5 10 20 / 0.45);
+  -webkit-backdrop-filter: var(--ob-glass-blur);
+  backdrop-filter: var(--ob-glass-blur);
+}
+
+.db-tabs-wrap {
+  background: rgb(5 10 20 / 0.62);
+  -webkit-backdrop-filter: var(--ob-glass-blur);
+  backdrop-filter: var(--ob-glass-blur);
+}
+
+/* A thin line of light under the active tab. */
+.db-tabs__indicator {
+  background: linear-gradient(90deg, rgb(143 188 255 / 0.4), #ffffff, rgb(143 188 255 / 0.4));
+  box-shadow: 0 0 12px rgb(110 168 255 / 0.85);
+}
+
+/* Cards: glass, without a backdrop blur (lists can be long, and the light behind is soft anyway). */
+.db-card,
+.db-insight,
+.db-story,
+.db-event,
+.db-mentor,
+.db-saved,
+.db-empty {
+  background: var(--ob-glass);
+  box-shadow:
+    var(--ob-glass-edge),
+    0 24px 48px -32px rgb(0 0 0 / 0.9);
+}
+
+.db-seg__active {
+  background: rgb(255 255 255 / 0.14);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.14),
+    0 0 0 1px rgb(255 255 255 / 0.08);
+}
+
+.db-chip,
+.db-select select {
+  background-color: rgb(255 255 255 / 0.04);
+}
+
+.db-dialog__panel,
+.db-dialog__foot {
+  background: var(--ob-glass-strong);
+  -webkit-backdrop-filter: var(--ob-glass-blur);
+  backdrop-filter: var(--ob-glass-blur);
+}
+
+.db-dialog__panel {
+  box-shadow:
+    inset 0 0 0 1px rgb(255 255 255 / 0.1),
+    var(--ob-glass-edge),
+    0 30px 80px -20px rgb(0 0 0 / 0.85);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .db-icon-btn:hover {
+    background: var(--ob-hover);
+  }
+}

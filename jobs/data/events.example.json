@@ -1,0 +1,45 @@
+[
+  {
+    "_note": "Template for EVENTS_SOURCE=curated. Replace with real events the team has checked, linking to each event's own page. price_cents is 0 for free events; city null means online.",
+    "title": "Example Founders Meetup",
+    "description": "An informal evening for early-stage founders to swap marketing tips.",
+    "starts_at": "2027-01-14T16:00:00Z",
+    "ends_at": "2027-01-14T18:00:00Z",
+    "city": "Vilnius",
+    "venue": "Example co-working space",
+    "format": "meetup",
+    "price_cents": 0,
+    "currency": "EUR",
+    "organiser": "Example Founders Club",
+    "url": "https://example.com/replace-with-event-page-1",
+    "industry_tags": []
+  },
+  {
+    "title": "Example Pitch Evening",
+    "description": "Five-minute pitches with feedback from three local founders.",
+    "starts_at": "2027-01-22T16:30:00Z",
+    "ends_at": "2027-01-22T19:00:00Z",
+    "city": "Vilnius",
+    "venue": "Example startup hub",
+    "format": "pitch",
+    "price_cents": 0,
+    "currency": "EUR",
+    "organiser": "Example Startup Community",
+    "url": "https://example.com/replace-with-event-page-2",
+    "industry_tags": ["tech_software", "services"]
+  },
+  {
+    "title": "Example Online Workshop: Reels on a Phone",
+    "description": "A practical hour on planning and filming short videos.",
+    "starts_at": "2027-01-27T11:00:00Z",
+    "ends_at": "2027-01-27T12:00:00Z",
+    "city": null,
+    "venue": null,
+    "format": "online",
+    "price_cents": 900,
+    "currency": "EUR",
+    "organiser": "Example Digital Academy",
+    "url": "https://example.com/replace-with-event-page-3",
+    "industry_tags": ["food_beverage", "retail", "beauty", "fashion_apparel"]
+  }
+]

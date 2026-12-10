@@ -1,0 +1,13 @@
+{
+  "_note": "Test account for local demo mode only (VITE_BACKEND=local, or no Supabase keys in dev). Lives in this browser's IndexedDB; it is not a real account anywhere.",
+  "email": "demo.roastery@example.test",
+  "password": "DemoPass2026x",
+  "company": {
+    "industry": "food_beverage",
+    "website": "example-roastery.test",
+    "instagram": "example_roastery_vno",
+    "name": "Example Roastery Vilnius",
+    "description": "Small-batch coffee roastery and café in Vilnius Old Town, roasting Lithuanian-sourced blends and selling beans online.",
+    "biggest_problem": "We post on Instagram but get little engagement, and we don't know which content brings people to the café."
+  }
+}

@@ -1,0 +1,664 @@
+/*
+ * OLEA landing page. Builds on tokens.css and olea.css (.ob-root light,
+ * .ob-btn glass pills, .ob-brand orb). Classes are prefixed site-.
+ * The picture: a dark planet whose rim is lit by blue light, rising behind the
+ * hero, with a glass window of the dashboard floating in front of it.
+ */
+
+.site {
+  --site-max: 1180px;
+  /* clip, not hidden: the horizon must not add scroll height, and the nav stays sticky. */
+  overflow: clip;
+}
+
+.site :focus-visible {
+  outline: 2px solid var(--ob-accent);
+  outline-offset: 3px;
+}
+
+/* ── Navigation: a floating glass pill ────────────────────────────────────── */
+
+.site-nav-wrap {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  padding: 12px 16px 0;
+}
+
+.site-nav {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  max-width: var(--site-max);
+  height: 56px;
+  margin: 0 auto;
+  padding: 0 8px 0 18px;
+  border-radius: 999px;
+  background: rgb(8 14 28 / 0.55);
+  box-shadow:
+    inset 0 0 0 1px var(--ob-border),
+    var(--ob-glass-edge),
+    0 18px 40px -24px rgb(0 0 0 / 0.9);
+  -webkit-backdrop-filter: var(--ob-glass-blur);
+  backdrop-filter: var(--ob-glass-blur);
+}
+
+.site-nav__brand {
+  color: inherit;
+  text-decoration: none;
+  border-radius: 8px;
+}
+
+.site-nav__links {
+  display: none;
+  gap: 2px;
+  margin: 0 auto;
+}
+
+.site-nav__links button {
+  height: 36px;
+  padding: 0 14px;
+  border-radius: 999px;
+  font-size: 0.9375rem;
+  color: var(--ob-text-muted);
+  transition: background-color 150ms ease, color 150ms ease;
+}
+
+.site-nav__end {
+  display: flex;
+  gap: 4px;
+  margin-left: auto;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .site-nav__links button:hover {
+    color: var(--ob-text);
+    background: var(--ob-hover);
+  }
+}
+
+@media (min-width: 760px) {
+  .site-nav__links {
+    display: flex;
+  }
+
+  .site-nav__end {
+    margin-left: 0;
+  }
+}
+
+@media (max-width: 359px) {
+  .site-nav__login {
+    display: none;
+  }
+}
+
+/* ── Hero ─────────────────────────────────────────────────────────────────── */
+
+.site-hero {
+  position: relative;
+  display: grid;
+  gap: 48px;
+  max-width: var(--site-max);
+  margin: 0 auto;
+  padding: 64px 20px 96px;
+}
+
+@media (min-width: 1000px) {
+  .site-hero {
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+    align-items: center;
+    gap: 56px;
+    padding: 104px 32px 150px;
+  }
+}
+
+/* A dark planet with a lit rim. It fades out further down the page. */
+.site-horizon {
+  position: absolute;
+  z-index: -1;
+  left: 50%;
+  top: 60%;
+  width: max(1300px, 160vw);
+  aspect-ratio: 1;
+  translate: -50% 0;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 50% 0%, rgb(70 130 245 / 0.32), transparent 22%),
+    #040912;
+  box-shadow:
+    0 -1.5px 0 0 rgb(220 236 255 / 0.85),
+    0 -18px 70px 8px rgb(80 140 255 / 0.5),
+    0 -70px 170px 50px rgb(36 86 210 / 0.25);
+  -webkit-mask-image: linear-gradient(to bottom, #000 0, #000 1400px, transparent 2200px);
+  mask-image: linear-gradient(to bottom, #000 0, #000 1400px, transparent 2200px);
+  pointer-events: none;
+}
+
+/* Side by side, the horizon rises just below the text, like a sunrise. */
+@media (min-width: 1000px) {
+  .site-horizon {
+    top: 80%;
+    width: max(1600px, 175vw);
+  }
+}
+
+.site-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 34px;
+  padding: 6px 14px 6px 12px;
+  border-radius: 999px;
+  font-size: 0.875rem;
+  color: var(--ob-text-muted);
+  background: var(--ob-glass);
+  box-shadow:
+    inset 0 0 0 1px var(--ob-border),
+    var(--ob-glass-edge);
+}
+
+.site-eyebrow__dot {
+  flex: none;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #a9caff;
+  box-shadow: 0 0 10px #6ea8ff;
+}
+
+.site-hero__title {
+  margin-top: 22px;
+  font-size: clamp(2.5rem, 6.4vw, 4.6rem);
+  line-height: 1.02;
+  font-weight: 500;
+  letter-spacing: -0.045em;
+  text-wrap: balance;
+  color: #f4f7fc;
+}
+
+.site-hero__title span {
+  display: block;
+  padding-bottom: 0.06em; /* keeps descenders inside the clipped gradient */
+  background: linear-gradient(90deg, #8fbcff 0%, #eaf2ff 55%, #7fb0ff 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.site-hero__body {
+  margin-top: 22px;
+  max-width: 34rem;
+  font-size: 1.125rem;
+  line-height: 1.6;
+  color: var(--ob-text-muted);
+}
+
+.site-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 32px;
+}
+
+.site-actions--center {
+  justify-content: center;
+}
+
+.site-hero__note {
+  margin-top: 14px;
+  font-size: 0.875rem;
+  color: var(--ob-text-subtle);
+}
+
+/* ── Dashboard preview: a glass window ────────────────────────────────────── */
+
+.site-preview {
+  margin: 0;
+  padding: 14px;
+  border-radius: 26px;
+  background: linear-gradient(180deg, rgb(255 255 255 / 0.09), rgb(255 255 255 / 0.03));
+  box-shadow:
+    inset 0 0 0 1px rgb(255 255 255 / 0.12),
+    var(--ob-glass-edge),
+    0 40px 90px -30px rgb(0 0 0 / 0.9);
+  -webkit-backdrop-filter: blur(22px) saturate(140%);
+  backdrop-filter: blur(22px) saturate(140%);
+}
+
+.site-preview__bar {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 4px 6px 12px;
+  border-bottom: 1px solid var(--ob-border);
+}
+
+.site-preview__bar .ob-brand__mark {
+  flex: none;
+  width: 18px;
+  height: 18px;
+}
+
+.site-preview__tabs {
+  display: flex;
+  gap: 16px;
+  overflow: hidden;
+  font-size: 0.75rem;
+  white-space: nowrap;
+  color: var(--ob-text-subtle);
+}
+
+.site-preview__tabs [data-active] {
+  color: var(--ob-text);
+  text-shadow: 0 0 12px rgb(110 168 255 / 0.9);
+}
+
+.site-preview__grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  padding-top: 14px;
+}
+
+.site-tile {
+  display: grid;
+  align-content: start;
+  gap: 8px;
+  padding: 14px;
+  border-radius: 16px;
+  background: rgb(255 255 255 / 0.05);
+  box-shadow: inset 0 0 0 1px var(--ob-border);
+}
+
+.site-tile--insight {
+  grid-column: 1 / -1;
+}
+
+.site-tile__kicker {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.75rem;
+  font-weight: 560;
+  color: var(--ob-accent-text);
+}
+
+.site-tile__kicker svg {
+  width: 14px;
+  height: 14px;
+}
+
+.site-tile__text {
+  font-size: 0.9375rem;
+  line-height: 1.45;
+}
+
+.site-tile__label {
+  margin-top: 4px;
+  font-size: 0.75rem;
+  color: var(--ob-text-subtle);
+}
+
+.site-mix {
+  display: flex;
+  gap: 3px;
+  height: 8px;
+}
+
+.site-mix span {
+  border-radius: 99px;
+}
+
+.site-mix span:nth-child(1) { background: #a9caff; }
+.site-mix span:nth-child(2) { background: #6596ec; }
+.site-mix span:nth-child(3) { background: #3e66ba; }
+.site-mix span:nth-child(4) { background: #2a4482; }
+
+.site-mix__legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  font-size: 0.75rem;
+  color: var(--ob-text-muted);
+}
+
+.site-mix__legend b {
+  font-weight: 560;
+  color: var(--ob-text);
+}
+
+.site-tile__chip {
+  justify-self: start;
+  padding: 3px 9px;
+  border-radius: 99px;
+  font-size: 0.75rem;
+  color: var(--ob-accent-text);
+  background: rgb(110 168 255 / 0.14);
+}
+
+.site-tile__title {
+  display: block;
+  font-size: 0.875rem;
+  line-height: 1.35;
+  font-weight: 520;
+}
+
+.site-tile--event {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.site-date {
+  display: grid;
+  place-items: center;
+  align-content: center;
+  flex: none;
+  width: 46px;
+  height: 54px;
+  border-radius: 12px;
+  font-size: 1.25rem;
+  font-weight: 600;
+  line-height: 1.05;
+  background: rgb(255 255 255 / 0.07);
+  box-shadow: inset 0 0 0 1px var(--ob-border);
+}
+
+.site-date small {
+  font-size: 0.625rem;
+  font-weight: 600;
+  color: var(--ob-accent-text);
+}
+
+.site-tile__meta {
+  display: block;
+  margin-top: 4px;
+  font-size: 0.75rem;
+  color: var(--ob-text-muted);
+}
+
+.site-preview__caption {
+  margin-top: 12px;
+  text-align: center;
+  font-size: 0.75rem;
+  color: var(--ob-text-subtle);
+}
+
+@media (max-width: 440px) {
+  .site-preview__grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ── Sections ─────────────────────────────────────────────────────────────── */
+
+.site-section {
+  max-width: var(--site-max);
+  margin: 0 auto;
+  padding: 72px 20px;
+}
+
+@media (min-width: 900px) {
+  .site-section {
+    padding: 104px 32px;
+  }
+}
+
+.site-section__head {
+  max-width: 40rem;
+  margin-bottom: 36px;
+}
+
+.site-h2 {
+  font-size: clamp(1.9rem, 4vw, 3rem);
+  line-height: 1.08;
+  font-weight: 500;
+  letter-spacing: -0.04em;
+  text-wrap: balance;
+  background: linear-gradient(180deg, #ffffff 30%, #b4d0ff 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.site-lead {
+  margin-top: 14px;
+  max-width: 36rem;
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  color: var(--ob-text-muted);
+}
+
+/* ── Features ─────────────────────────────────────────────────────────────── */
+
+.site-features {
+  display: grid;
+  gap: 14px;
+}
+
+@media (min-width: 720px) {
+  .site-features {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1100px) {
+  .site-features {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.site-feature {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 24px;
+  overflow: hidden;
+  border-radius: 22px;
+  background: var(--ob-glass);
+  box-shadow:
+    inset 0 0 0 1px var(--ob-border),
+    var(--ob-glass-edge),
+    0 30px 60px -40px rgb(0 0 0 / 0.9);
+}
+
+/* A little light caught in the corner of each pane. */
+.site-feature::before {
+  content: '';
+  position: absolute;
+  top: -45%;
+  right: -35%;
+  width: 75%;
+  aspect-ratio: 1;
+  background: radial-gradient(circle, rgb(110 168 255 / 0.2), transparent 65%);
+  pointer-events: none;
+}
+
+.site-feature__icon {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin-bottom: 8px;
+  border-radius: 50%;
+  color: #dce9ff;
+  background: radial-gradient(circle at 35% 30%, rgb(255 255 255 / 0.24), rgb(110 168 255 / 0.18) 60%, rgb(110 168 255 / 0.08));
+  box-shadow:
+    inset 0 0 0 1px rgb(255 255 255 / 0.16),
+    0 0 24px rgb(110 168 255 / 0.25);
+}
+
+.site-feature__icon svg {
+  width: 20px;
+  height: 20px;
+}
+
+.site-feature__name {
+  font-size: 1.1875rem;
+  font-weight: 550;
+  letter-spacing: -0.02em;
+}
+
+.site-feature__body {
+  font-size: 0.96875rem;
+  line-height: 1.55;
+  color: var(--ob-text-muted);
+}
+
+.site-feature__detail {
+  margin-top: auto;
+  padding-top: 14px;
+  border-top: 1px solid var(--ob-border);
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: var(--ob-accent-text);
+}
+
+/* ── How it works: a lit path through three nodes ─────────────────────────── */
+
+.site-steps {
+  position: relative;
+  display: grid;
+  gap: 32px;
+}
+
+.site-steps::before {
+  content: '';
+  position: absolute;
+  top: 22px;
+  bottom: 22px;
+  left: 21px;
+  width: 1px;
+  background: linear-gradient(180deg, rgb(150 195 255 / 0.7), rgb(150 195 255 / 0.1));
+}
+
+.site-step {
+  position: relative;
+  display: grid;
+  gap: 8px;
+  padding-left: 68px;
+}
+
+.site-step__node {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  font-weight: 600;
+  color: var(--ob-on-accent);
+  background: radial-gradient(circle at 35% 30%, #ffffff, #d2e4ff 45%, #8ab8ff);
+  box-shadow:
+    0 0 0 6px rgb(110 168 255 / 0.12),
+    0 0 28px rgb(110 168 255 / 0.6);
+}
+
+.site-step__name {
+  padding-top: 10px;
+  font-size: 1.125rem;
+  font-weight: 550;
+  letter-spacing: -0.015em;
+}
+
+.site-step__body {
+  max-width: 24rem;
+  color: var(--ob-text-muted);
+}
+
+@media (min-width: 820px) {
+  .site-steps {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 28px;
+  }
+
+  .site-steps::before {
+    top: 22px;
+    bottom: auto;
+    left: 22px;
+    right: 22px;
+    width: auto;
+    height: 1px;
+    background: linear-gradient(90deg, rgb(150 195 255 / 0.75), rgb(150 195 255 / 0.25));
+  }
+
+  .site-step {
+    padding: 72px 0 0;
+  }
+
+  .site-step__name {
+    padding-top: 0;
+  }
+}
+
+/* ── Closing call to action ───────────────────────────────────────────────── */
+
+.site-cta {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  width: calc(100% - 32px);
+  max-width: var(--site-max);
+  margin: 24px auto 0;
+  padding: 88px 20px clamp(150px, 19vw, 230px);
+  overflow: hidden;
+  border-radius: 32px;
+  text-align: center;
+  background:
+    radial-gradient(60% 90% at 50% 118%, rgb(80 140 255 / 0.62), transparent 70%),
+    var(--ob-glass);
+  box-shadow:
+    inset 0 0 0 1px var(--ob-border),
+    var(--ob-glass-edge);
+}
+
+.site-cta > :not(.site-cta__word) {
+  position: relative;
+}
+
+.site-cta .site-lead {
+  margin-inline: auto;
+}
+
+/* The name, huge and faint, sinking into the light. */
+.site-cta__word {
+  position: absolute;
+  left: 50%;
+  bottom: -0.3em;
+  translate: -50% 0;
+  font-size: clamp(6rem, 25vw, 19rem);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.06em;
+  white-space: nowrap;
+  background: linear-gradient(180deg, rgb(190 216 255 / 0.2), rgb(190 216 255 / 0));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  pointer-events: none;
+}
+
+/* ── Footer ───────────────────────────────────────────────────────────────── */
+
+.site-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  max-width: var(--site-max);
+  margin: 0 auto;
+  padding: 40px 20px 56px;
+  font-size: 0.875rem;
+  color: var(--ob-text-subtle);
+}
+
+@media (min-width: 900px) {
+  .site-footer {
+    padding-inline: 32px;
+  }
+}

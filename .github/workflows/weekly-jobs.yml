@@ -1,0 +1,54 @@
+name: Weekly jobs
+
+# Fills mentors, news, events, digests and competitor insights every Monday.
+# Secrets (Settings → Secrets and variables → Actions):
+#   SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY
+# Optional repository variables: NEWS_SOURCE, NEWS_MANUAL_FILE, EVENTS_SOURCE, EVENTS_CURATED_FILE
+
+on:
+  schedule:
+    - cron: '0 5 * * 1' # Mondays 05:00 UTC
+  workflow_dispatch:
+    inputs:
+      week:
+        description: 'Monday to build for (YYYY-MM-DD). Empty = this week.'
+        required: false
+      dry_run:
+        description: 'Dry run (writes nothing)'
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: weekly-jobs
+  cancel-in-progress: false
+
+jobs:
+  weekly:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: lts/*
+          cache: npm
+      - run: npm ci
+      - run: npx tsc --noEmit -p jobs
+      - name: Run weekly job
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+          NEWS_SOURCE: ${{ vars.NEWS_SOURCE }}
+          NEWS_MANUAL_FILE: ${{ vars.NEWS_MANUAL_FILE }}
+          EVENTS_SOURCE: ${{ vars.EVENTS_SOURCE }}
+          EVENTS_CURATED_FILE: ${{ vars.EVENTS_CURATED_FILE }}
+          WEEK: ${{ inputs.week }}
+          DRY_RUN: ${{ inputs.dry_run }}
+        run: |
+          args=()
+          if [ -n "$WEEK" ]; then args+=(--week "$WEEK"); fi
+          if [ "$DRY_RUN" = "true" ]; then args+=(--dry-run); fi
+          node jobs/weekly.ts "${args[@]}"

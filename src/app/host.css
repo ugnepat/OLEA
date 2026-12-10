@@ -1,0 +1,16 @@
+/* Host page styles only. The module styles itself (src/onboarding/styles). */
+html,
+body {
+  margin: 0;
+  background: #050a14;
+  color-scheme: dark;
+}
+
+.host-config-error {
+  margin: 48px auto;
+  max-width: 640px;
+  padding: 16px;
+  font: 14px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace;
+  white-space: pre-wrap;
+  color: #b42f0a;
+}

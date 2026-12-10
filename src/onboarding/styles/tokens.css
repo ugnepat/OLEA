@@ -1,0 +1,64 @@
+/*
+ * Design tokens: the OLEA theme. Calm, dark navy, soft blue light, glass surfaces.
+ * Scoped to .ob-root so nothing leaks into (or is overridden by) the host site.
+ * The glass treatments that build on these live in olea.css.
+ */
+.ob-root {
+  color-scheme: dark; /* native controls (select menus, scrollbars, date pickers) render dark */
+
+  /* ── Accent ───────────────────────────────────────────────────────────────
+     Links, focus rings, selected states and indicators. Primary buttons are
+     light glass (see olea.css), so text on them is --ob-on-accent (dark). */
+  --ob-accent: #6ea8ff;
+
+  --ob-accent-hover: color-mix(in oklab, var(--ob-accent) 82%, white);
+  --ob-accent-text: #a9caff; /* 11.9:1 on --ob-bg */
+  --ob-accent-soft: color-mix(in oklab, var(--ob-accent) 16%, transparent);
+  --ob-accent-softer: color-mix(in oklab, var(--ob-accent) 8%, transparent);
+  --ob-accent-ring: color-mix(in oklab, var(--ob-accent) 38%, transparent);
+  --ob-on-accent: #06101f;
+
+  /* ── Neutral base (text pairs meet WCAG AA on --ob-bg and on glass) ────── */
+  --ob-bg: #050a14;
+  --ob-surface: rgb(255 255 255 / 0.05);
+  --ob-surface-solid: #0c1527; /* for sticky cells and anything content scrolls under */
+  --ob-surface-sunken: rgb(2 6 16 / 0.42);
+  --ob-hover: rgb(255 255 255 / 0.07);
+  --ob-border: rgb(255 255 255 / 0.09);
+  --ob-border-strong: rgb(255 255 255 / 0.16);
+  --ob-border-input: rgb(255 255 255 / 0.34); /* about 3.2:1 on the background: inputs need 3:1 */
+  --ob-text: #eef3fb;
+  --ob-text-muted: #aebbcd;
+  --ob-text-subtle: #8f9cb1;
+
+  /* Mixing bases: tints mix toward the dark surface, "stronger" text toward white. */
+  --ob-tint-base: #0b1426;
+  --ob-ink-base: #ffffff;
+
+  /* ── Feedback ───────────────────────────────────────────────────────────── */
+  --ob-danger: #ff8f80;
+  --ob-danger-soft: rgb(255 120 100 / 0.12);
+  --ob-danger-border: rgb(255 130 110 / 0.38);
+  --ob-danger-ring: color-mix(in oklab, var(--ob-danger) 30%, transparent);
+  --ob-warning: #f3c677;
+  --ob-warning-soft: rgb(243 198 119 / 0.12);
+  --ob-success: #7ad9a1;
+
+  /* ── Glass ──────────────────────────────────────────────────────────────── */
+  --ob-glass: linear-gradient(180deg, rgb(255 255 255 / 0.075), rgb(255 255 255 / 0.03));
+  --ob-glass-strong: linear-gradient(180deg, rgb(20 34 62 / 0.82), rgb(10 18 36 / 0.86));
+  --ob-glass-edge: inset 0 1px 0 rgb(255 255 255 / 0.09);
+  --ob-glass-blur: blur(18px) saturate(140%);
+
+  /* ── Shape, depth, type ─────────────────────────────────────────────────── */
+  --ob-radius-sm: 12px;
+  --ob-radius: 16px;
+  --ob-radius-lg: 22px;
+  --ob-shadow-sm: 0 1px 2px rgb(0 0 0 / 0.35);
+  --ob-shadow: 0 1px 2px rgb(0 0 0 / 0.3), 0 18px 40px -22px rgb(0 0 0 / 0.8);
+  --ob-font: 'Geist', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+
+  /* ── Motion ─────────────────────────────────────────────────────────────── */
+  --ob-ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ob-ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+}
