@@ -1,0 +1,8 @@
+# Netlify build settings. Routing rules are in public/_redirects, which is copied
+# into dist, so they also apply to drag-and-drop deploys.
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "22"

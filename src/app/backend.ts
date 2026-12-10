@@ -39,5 +39,14 @@ export function createBackendFromEnv(): BackendResult {
     console.info('[app] No Supabase keys found, so running in local demo mode (data stays in this browser). See README.md.');
     return { backends: local() };
   }
-  return { error: 'Missing VITE_SUPABASE_URL or VITE_SUPABASE_PUBLISHABLE_KEY. See README.md → Environment variables.' };
+  return {
+    error: [
+      'This build has no backend configured. Add one environment variable on your host, then redeploy:',
+      '',
+      '  Demo mode (data stays in each visitor’s browser):  VITE_BACKEND = local',
+      '  Real accounts:  VITE_SUPABASE_URL and VITE_SUPABASE_PUBLISHABLE_KEY',
+      '',
+      'See README.md → Deploy to Vercel / Deploy to Netlify.',
+    ].join('\n'),
+  };
 }

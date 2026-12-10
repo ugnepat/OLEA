@@ -1,0 +1,2 @@
+# Netlify: send every route to the app, so /login and /dashboard/... work on refresh.
+/*    /index.html    200

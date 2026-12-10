@@ -131,6 +131,42 @@ Never add `SUPABASE_SERVICE_ROLE_KEY` to Vercel: it belongs only to the weekly j
 
 ---
 
+## Deploy to Netlify
+
+[`netlify.toml`](netlify.toml) sets the build (`npm run build`, output in `dist`, Node 22), and
+[`public/_redirects`](public/_redirects) sends every route to `index.html`, so links like
+`/login` work on refresh. There are two ways to publish.
+
+**A. From GitHub (recommended: every push redeploys)**
+
+1. On [app.netlify.com](https://app.netlify.com), sign up or log in with GitHub.
+2. Click **Add new site → Import an existing project → GitHub**, and pick this repository.
+   If it isn't listed, click **Configure the Netlify app on GitHub** and give it access.
+3. Leave the build settings as filled in from `netlify.toml`.
+4. Click **Add environment variables** and add one of these, then click **Deploy**:
+   - **Demo mode** (no Supabase yet): `VITE_BACKEND` = `local`.
+   - **Real accounts:** `VITE_SUPABASE_URL` and `VITE_SUPABASE_PUBLISHABLE_KEY`. Then add the
+     Netlify address (for example `https://olea.netlify.app/**`) to Supabase → Authentication →
+     URL Configuration → Redirect URLs, and set it as the Site URL.
+5. Rename the site under **Site configuration → Change site name** (the address becomes
+   `your-name.netlify.app`).
+
+Variables are read at build time. After adding or changing one, redeploy: **Deploys → Trigger
+deploy → Deploy site**.
+
+**B. Drag and drop (no GitHub, demo mode)**
+
+1. On your computer, in the project folder: `npm install`, then `npm run build:demo`
+   (a production build in demo mode, set by `.env.demo`).
+2. Open [app.netlify.com/drop](https://app.netlify.com/drop) and drag the `dist` folder onto
+   the page.
+
+This site doesn't update itself: repeat both steps to publish changes.
+
+Never add `SUPABASE_SERVICE_ROLE_KEY` to Netlify: it belongs only to the weekly job.
+
+---
+
 ## Scripts
 
 | Command | What it does |
@@ -140,6 +176,7 @@ Never add `SUPABASE_SERVICE_ROLE_KEY` to Vercel: it belongs only to the weekly j
 | `npm run preview` | Serve the production build locally |
 | `npm test` | Unit tests: onboarding rules, dashboard logic (relevance, competitors, events, mentors, ideas, dates, social handles), the demo backend's competitor limit, and the weekly job |
 | `npm run typecheck` | TypeScript only (the app, then `jobs/` with Node types) |
+| `npm run build:demo` | Production build in demo mode (`.env.demo`), for hosting without Supabase |
 | `npm run build:demo-page` | One self-contained HTML file in demo mode (`dist-demo/olea-demo.html`) that can be hosted anywhere, even in a sandboxed frame. Data stays in the viewer's browser, or in memory where storage is blocked. |
 | `npm run jobs:weekly` | Run the weekly job against Supabase (needs the server-only variables) |
 | `npm run jobs:weekly:dry` | Run the weekly job in memory with an example company. Writes nothing, needs no keys. |

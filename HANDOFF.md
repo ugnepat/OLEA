@@ -60,6 +60,8 @@ The dashboard renders inside the onboarding module through `<OnboardingModule da
 - Landing page: `src/site/` (`LandingPage.tsx`, `strings.ts`, `site.css`), routed at `/` in `src/main.tsx` as an index route ahead of the module's `/*`. Its preview of the dashboard is markup with sample data, not a screenshot.
 - Checked with Playwright at 1280px and 375px: landing, sign up, steps 1–3, done, the four tabs, the add-competitor dialog, the profile page and the signed-in landing. No console errors, no horizontal overflow. Text contrast is in README → Theme.
 
+**Hosting (added after the redesign).** The code is on GitHub at `ugnepat/OLEA`. `vercel.json` and `netlify.toml` + `public/_redirects` set the build and send every route to `index.html`. A production build needs `VITE_BACKEND=local` (demo) or the two Supabase variables on the host, otherwise it shows a message saying exactly that. `npm run build:demo` (`.env.demo`) builds demo mode without host settings, for Netlify drag-and-drop. Steps are in README → Deploy to Vercel / Deploy to Netlify.
+
 **Open items (not started)**
 - Real sources: see `DATA-SOURCES.md`. Nothing is live yet.
 - Admin or mentor tooling to confirm sessions and write `mentor_feedback` (needs the service key).
